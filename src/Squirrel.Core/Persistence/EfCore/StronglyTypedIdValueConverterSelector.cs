@@ -50,7 +50,7 @@ public class StronglyTypedIdValueConverterSelector<TId>(ValueConverterSelectorDe
             }
             else if (isEntityTypedIdValue)
             {
-                var converterType = typeof(EntityIdValurConverter<,>).MakeGenericType(underlyingModelType, typeof(TId));
+                var converterType = typeof(EntityIdValueConverter<,>).MakeGenericType(underlyingModelType, typeof(TId));
 
                 yield return _converters.GetOrAdd(
                     (underlyingModelType, typeof(TId)),

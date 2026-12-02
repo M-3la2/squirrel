@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Squirrel.Core.Persistence.EfCore.Converters;
 
 // https://stackoverflow.com/questions/708952/how-to-instantiate-an-object-with-a-private-constructor-in-c
-public class EntityIdValurConverter<TEntityId, TId>(ConverterMappingHints mappingHints = null!)
+public class EntityIdValueConverter<TEntityId, TId>(ConverterMappingHints mappingHints = null!)
     : ValueConverter<TEntityId, TId>(id => id.Value, value => Create(value), mappingHints)
     where TEntityId : EntityId<TId>
 {

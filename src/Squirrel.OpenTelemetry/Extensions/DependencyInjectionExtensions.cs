@@ -208,7 +208,7 @@ public static class DependencyInjectionExtensions
         if (useOtlpExporter)
         {
             // - `OTEL_EXPORTER_OTLP_ENDPOINT` will set by aspire AddProject in AppHost from `ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL` with default value `http://localhost:18889` and
-            // `OTEL_EXPORTER_OTLP_ENDPOINT` is used by OpenTelemtryOptions as default value.
+            // `OTEL_EXPORTER_OTLP_ENDPOINT` is used by OpenTelemetryOptions as default value.
             meterProviderBuilder.AddOtlpExporter();
         }
 
@@ -303,7 +303,7 @@ public static class DependencyInjectionExtensions
         if (useOtlpExporter)
         {
             // - `OTEL_EXPORTER_OTLP_ENDPOINT` will set by aspire AddProject in AppHost from `ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL` with default value `http://localhost:18889` and
-            // `OTEL_EXPORTER_OTLP_ENDPOINT` is used by OpenTelemtryOptions as default value.
+            // `OTEL_EXPORTER_OTLP_ENDPOINT` is used by OpenTelemetryOptions as default value.
             tracerProviderBuilder.AddOtlpExporter();
         }
 
@@ -419,7 +419,7 @@ public static class DependencyInjectionExtensions
         if (useOtlpExporter)
         {
             // - `OTEL_EXPORTER_OTLP_ENDPOINT` will set by aspire AddProject in AppHost from `ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL` with default value `http://localhost:18889` and
-            // `OTEL_EXPORTER_OTLP_ENDPOINT` is used by OpenTelemtryOptions as default value.
+            // `OTEL_EXPORTER_OTLP_ENDPOINT` is used by OpenTelemetryOptions as default value.
             openTelemetryLoggerOptions.AddOtlpExporter();
         }
 

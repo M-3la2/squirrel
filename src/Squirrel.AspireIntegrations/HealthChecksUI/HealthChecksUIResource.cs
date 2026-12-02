@@ -146,9 +146,9 @@ internal class HealthChecksUILifecycleHook(DistributedApplicationExecutionContex
 
     private static void ConfigureHealthChecksUIContainers(IResourceCollection resources, bool isPublishing)
     {
-        var healhChecksUIResources = resources.OfType<HealthChecksUIResource>();
+        var healthChecksUIResources = resources.OfType<HealthChecksUIResource>();
 
-        foreach (var healthChecksUIResource in healhChecksUIResources)
+        foreach (var healthChecksUIResource in healthChecksUIResources)
         {
             var monitoredProjects = healthChecksUIResource.MonitoredProjects;
 

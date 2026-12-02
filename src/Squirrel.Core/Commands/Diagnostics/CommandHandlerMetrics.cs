@@ -37,7 +37,7 @@ public class CommandHandlerMetrics
         );
 
         _failedCommandsNumber = diagnosticsProvider.Meter.CreateCounter<long>(
-            TelemetryTags.Metrics.Application.Commands.FaildCount,
+            TelemetryTags.Metrics.Application.Commands.FailedCount,
             unit: "{failed_commands}",
             description: "Number commands that handled with errors"
         );

@@ -1,4 +1,11 @@
 using System.Reflection;
+
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
+
 using Squirrel.Abstractions.Events;
 using Squirrel.Abstractions.Persistence;
 using Squirrel.Abstractions.Persistence.EfCore;
@@ -6,11 +13,6 @@ using Squirrel.Core.Extensions;
 using Squirrel.Core.Extensions.ServiceCollectionExtensions;
 using Squirrel.Core.Persistence.EfCore;
 using Squirrel.Core.Persistence.EfCore.Interceptors;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Diagnostics;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Hosting;
 
 namespace Squirrel.Persistence.EfCore.Postgres;
 
@@ -50,13 +52,13 @@ public static class DependencyInjectionExtensions
                         $"Postgres connection string '{connectionStringName}' or `postgresOptions.ConnectionString` not found."
                     );
 
-        builder.Services.AddScoped<IConnectionFactory>(sp => new NpgsqlConnectionFactory(connectionString));
+        builder.Services.AddScoped<IConnectionFactory>(_ => new NpgsqlConnectionFactory(connectionString));
 
         // to handle dependency injection in the interceptors, we add them to the service collection, then resolve them and add to `options.AddInterceptors`
-        builder.Services.AddSingleton<ISaveChangesInterceptor, ConcurrencyInterceptor>();
-        builder.Services.AddSingleton<ISaveChangesInterceptor, AuditInterceptor>();
-        builder.Services.AddSingleton<ISaveChangesInterceptor, SoftDeleteInterceptor>();
-        builder.Services.AddSingleton<ISaveChangesInterceptor, AggregatesDomainEventsStorageInterceptor>();
+        builder.Services.AddScoped<ISaveChangesInterceptor, ConcurrencyInterceptor>();
+        builder.Services.AddScoped<ISaveChangesInterceptor, AuditInterceptor>();
+        builder.Services.AddScoped<ISaveChangesInterceptor, SoftDeleteInterceptor>();
+        builder.Services.AddScoped<ISaveChangesInterceptor, AggregatesDomainEventsStorageInterceptor>();
 
         builder.Services.AddDbContext<TDbContext>(
             (sp, options) =>
@@ -110,7 +112,7 @@ public static class DependencyInjectionExtensions
         return builder;
     }
 
-    private static IHostApplicationBuilder AddPostgresRepositories(
+    private static void AddPostgresRepositories(
         this IHostApplicationBuilder builder,
         params Assembly[] assembliesToScan
     )
@@ -123,11 +125,9 @@ public static class DependencyInjectionExtensions
                 .AsSelf()
                 .WithTransientLifetime()
         );
-
-        return builder;
     }
 
-    private static IHostApplicationBuilder AddPostgresUnitOfWork(
+    private static void AddPostgresUnitOfWork(
         this IHostApplicationBuilder builder,
         params Assembly[] assembliesToScan
     )
@@ -140,7 +140,5 @@ public static class DependencyInjectionExtensions
                 .AsSelf()
                 .WithTransientLifetime()
         );
-
-        return builder;
     }
 }

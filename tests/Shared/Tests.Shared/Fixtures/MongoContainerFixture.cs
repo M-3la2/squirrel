@@ -71,7 +71,7 @@ public class MongoContainerFixture : IAsyncLifetime
         //https://stackoverflow.com/questions/3366397/delete-everything-in-a-mongodb-database
         MongoClient dbClient = new MongoClient(Container.GetConnectionString());
 
-        //// Drop database completely in each run or drop only the collections in exisitng database
+        //// Drop database completely in each run or drop only the collections in existing database
         //await dbClient.DropDatabaseAsync(Container.Database, cancellationToken);
 
         var collections = await dbClient

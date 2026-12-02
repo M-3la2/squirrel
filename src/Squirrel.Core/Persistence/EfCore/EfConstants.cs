@@ -17,7 +17,7 @@ public static class EfConstants
         public const string ExtraLongText = "varchar(500)";
     }
 
-    public static class Lenght
+    public static class Length
     {
         public const int Tiny = 15;
         public const int Short = 25;

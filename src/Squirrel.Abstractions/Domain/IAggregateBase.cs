@@ -5,7 +5,7 @@ namespace Squirrel.Abstractions.Domain;
 public interface IAggregateBase
 {
     /// <summary>
-    /// Add domain event to list of uncommited domain events.
+    /// Add domain event to list of uncommitted domain events.
     /// </summary>
     /// <param name="domainEvent"></param>
     void AddDomainEvents(IDomainEvent domainEvent);
@@ -17,7 +17,7 @@ public interface IAggregateBase
     bool HasUncommittedDomainEvents();
 
     /// <summary>
-    /// Gets a list of uncommitted events for this aggregate and mark them as commited.
+    /// Gets a list of uncommitted events for this aggregate and mark them as committed.
     /// </summary>
     /// <returns></returns>
     IReadOnlyList<IDomainEvent> DequeueUncommittedDomainEvents();

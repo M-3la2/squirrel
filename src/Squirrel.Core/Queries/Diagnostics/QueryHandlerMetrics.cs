@@ -37,7 +37,7 @@ public class QueryHandlerMetrics
         );
 
         _failedQueriesNumber = diagnosticsProvider.Meter.CreateCounter<long>(
-            TelemetryTags.Metrics.Application.Commands.FaildCount,
+            TelemetryTags.Metrics.Application.Commands.FailedCount,
             unit: "{failed_queries}",
             description: "Number queries that handled with errors"
         );

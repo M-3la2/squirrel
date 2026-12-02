@@ -44,7 +44,7 @@ internal class DefaultDataSeeder<TContext>(IServiceProvider sp, Func<TContext, I
     : IDataSeeder<TContext>
     where TContext : DbContext
 {
-    public async Task SeedAsync(TContext context)
+    public async Task SeedAsync(TContext context, CancellationToken cancellationToken = default)
     {
         await seeder(context, sp);
     }
