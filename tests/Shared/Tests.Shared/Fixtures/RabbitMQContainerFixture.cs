@@ -3,7 +3,6 @@ using Testcontainers.RabbitMq;
 using Tests.Shared.Helpers;
 using Xunit;
 using Xunit.Sdk;
-using Xunit.v3;
 
 namespace Tests.Shared.Fixtures;
 
@@ -80,7 +79,7 @@ public class RabbitMQContainerFixture : IAsyncLifetime
     {
         await Container.StartAsync();
         _messageSink.OnMessage(
-            new DiagnosticMessage(
+            new global::Xunit.v3.DiagnosticMessage(
                 $"RabbitMq fixture started on api port {ApiPort}, container tcp port {TcpContainerPort} and host port: {HostPort}..."
             )
         );
@@ -90,7 +89,7 @@ public class RabbitMQContainerFixture : IAsyncLifetime
     {
         await Container.StopAsync();
         await Container.DisposeAsync(); //important for the event to cleanup to be fired!
-        _messageSink.OnMessage(new DiagnosticMessage("RabbitMq fixture stopped."));
+        _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage("RabbitMq fixture stopped."));
     }
 
     private class RabbitMqQueueInfo

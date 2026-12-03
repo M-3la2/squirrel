@@ -4,7 +4,6 @@ using Testcontainers.Redis;
 using Tests.Shared.Helpers;
 using Xunit;
 using Xunit.Sdk;
-using Xunit.v3;
 
 namespace Tests.Shared.Fixtures;
 
@@ -33,7 +32,7 @@ public class RedisContainerFixture : IAsyncLifetime
     {
         await Container.StartAsync();
         _messageSink.OnMessage(
-            new DiagnosticMessage(
+            new global::Xunit.v3.DiagnosticMessage(
                 $"Redis fixture started on port {Container.GetMappedPublicPort(6379)} (connection string: {ConnectionString})..."
             )
         );
@@ -43,7 +42,7 @@ public class RedisContainerFixture : IAsyncLifetime
     {
         await Container.StopAsync();
         await Container.DisposeAsync();
-        _messageSink.OnMessage(new DiagnosticMessage("Redis fixture stopped."));
+        _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage("Redis fixture stopped."));
     }
 }
 

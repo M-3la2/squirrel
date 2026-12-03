@@ -6,7 +6,6 @@ using Testcontainers.PostgreSql;
 using Tests.Shared.Helpers;
 using Xunit;
 using Xunit.Sdk;
-using Xunit.v3;
 
 namespace Tests.Shared.Fixtures;
 
@@ -77,7 +76,7 @@ public class EfDbContextTransactionFixture<TContext> : IAsyncLifetime
         DbContext = typeof(TContext).CreateInstanceFromType<TContext>(optionBuilder);
         await DbContext.Database.MigrateAsync();
         await ConfigTransaction();
-        _messageSink.OnMessage(new DiagnosticMessage($"EfDbContextTransactionFixture fixture started..."));
+        _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage($"EfDbContextTransactionFixture fixture started..."));
     }
 
     public async ValueTask DisposeAsync()
@@ -85,7 +84,7 @@ public class EfDbContextTransactionFixture<TContext> : IAsyncLifetime
         await DbContext.DisposeAsync();
         await Container.StopAsync();
         await Container.DisposeAsync(); //important for the event to cleanup to be fired!
-        _messageSink.OnMessage(new DiagnosticMessage($"EfDbContextTransactionFixture fixture stopped"));
+        _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage($"EfDbContextTransactionFixture fixture stopped"));
     }
 
     private async Task ConfigTransaction()

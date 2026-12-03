@@ -235,6 +235,6 @@ public class SharedFixtureWithEfCore<TEntryPoint, TEfCoreDbContext> : SharedFixt
     public SharedFixtureWithEfCore(IMessageSink messageSink)
         : base(messageSink)
     {
-        messageSink.OnMessage(new DiagnosticMessage("Constructing SharedFixtureWithEfCore ..."));
+        messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage("Constructing SharedFixtureWithEfCore ..."));
     }
 }

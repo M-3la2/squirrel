@@ -29,7 +29,6 @@ using Wolverine;
 using Wolverine.Tracking;
 using Xunit;
 using Xunit.Sdk;
-using Xunit.v3;
 using ICommand = Squirrel.Abstractions.Commands.ICommand;
 using IExternalEventBus = Squirrel.Abstractions.Messages.IExternalEventBus;
 using IMessage = Squirrel.Abstractions.Messages.IMessage;
@@ -100,7 +99,7 @@ public class SharedFixture<TEntryPoint> : IAsyncLifetime
     public SharedFixture(IMessageSink messageSink)
     {
         _messageSink = messageSink;
-        messageSink.OnMessage(new DiagnosticMessage("Constructing SharedFixture..."));
+        messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage("Constructing SharedFixture..."));
 
         // Service provider will build after getting with get accessors, we don't want to build our service provider here
         PostgresContainerFixture = new PostgresContainerFixture(messageSink);
@@ -136,7 +135,7 @@ public class SharedFixture<TEntryPoint> : IAsyncLifetime
 
     public async ValueTask InitializeAsync()
     {
-        _messageSink.OnMessage(new DiagnosticMessage("SharedFixture Started..."));
+        _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage("SharedFixture Started..."));
 
         // Service provider will build after getting with get accessors, we don't want to build our service provider here
         await Factory.InitializeAsync();
@@ -202,7 +201,7 @@ public class SharedFixture<TEntryPoint> : IAsyncLifetime
 
         await Factory.DisposeAsync();
 
-        _messageSink.OnMessage(new DiagnosticMessage("SharedFixture Stopped..."));
+        _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage("SharedFixture Stopped..."));
     }
 
     public void WithTestConfigureServices(Action<IServiceCollection> services)

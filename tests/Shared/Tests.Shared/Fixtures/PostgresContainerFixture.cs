@@ -6,7 +6,6 @@ using Testcontainers.PostgreSql;
 using Tests.Shared.Helpers;
 using Xunit;
 using Xunit.Sdk;
-using Xunit.v3;
 
 namespace Tests.Shared.Fixtures;
 
@@ -38,7 +37,7 @@ public class PostgresContainerFixture : IAsyncLifetime
     {
         await PostgresContainer.StartAsync();
         _messageSink.OnMessage(
-            new DiagnosticMessage(
+            new global::Xunit.v3.DiagnosticMessage(
                 $"Postgres fixture started on Host port {HostPort} and container tcp port {TcpContainerPort}..."
             )
         );
@@ -62,7 +61,7 @@ public class PostgresContainerFixture : IAsyncLifetime
         }
         catch (Exception e)
         {
-            _messageSink.OnMessage(new DiagnosticMessage(e.Message));
+            _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage(e.Message));
         }
     }
 
@@ -70,7 +69,7 @@ public class PostgresContainerFixture : IAsyncLifetime
     {
         await PostgresContainer.StopAsync();
         await PostgresContainer.DisposeAsync(); //important for the event to cleanup to be fired!
-        _messageSink.OnMessage(new DiagnosticMessage("Postgres fixture stopped."));
+        _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage("Postgres fixture stopped."));
     }
 }
 

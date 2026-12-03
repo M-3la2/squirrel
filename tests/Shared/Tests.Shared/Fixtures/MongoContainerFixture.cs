@@ -4,7 +4,6 @@ using Testcontainers.MongoDb;
 using Tests.Shared.Helpers;
 using Xunit;
 using Xunit.Sdk;
-using Xunit.v3;
 
 namespace Tests.Shared.Fixtures;
 
@@ -53,7 +52,7 @@ public class MongoContainerFixture : IAsyncLifetime
     {
         await Container.StartAsync();
         _messageSink.OnMessage(
-            new DiagnosticMessage(
+            new global::Xunit.v3.DiagnosticMessage(
                 $"Mongo fixture started on Host port {HostPort} and container tcp port {TcpContainerPort}..."
             )
         );
@@ -63,7 +62,7 @@ public class MongoContainerFixture : IAsyncLifetime
     {
         await Container.StopAsync();
         await Container.DisposeAsync(); //important for the event to cleanup to be fired!
-        _messageSink.OnMessage(new DiagnosticMessage("Mongo fixture stopped."));
+        _messageSink.OnMessage(new global::Xunit.v3.DiagnosticMessage("Mongo fixture stopped."));
     }
 
     private async Task DropDatabaseCollections(CancellationToken cancellationToken)
