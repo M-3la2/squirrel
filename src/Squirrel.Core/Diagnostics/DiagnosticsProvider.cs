@@ -43,13 +43,17 @@ public class DiagnosticsProvider(IMeterFactory meterFactory, string instrumentat
                 ActivitySamplingResult.AllDataAndRecorded,
             ActivityStarted = activity =>
             {
+#pragma warning disable EPC20
                 activity.AddTag("service.name", InstrumentationName);
                 Console.WriteLine($"Activity Started: {activity}");
+#pragma warning restore EPC20
             },
             ActivityStopped = activity =>
             {
+#pragma warning disable EPC20
                 activity.AddTag("service.name", InstrumentationName);
                 Console.WriteLine($"Activity Stopped: {activity}");
+#pragma warning restore EPC20
             },
         };
 

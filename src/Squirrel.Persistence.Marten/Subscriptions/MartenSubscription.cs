@@ -26,8 +26,10 @@ public class MartenSubscription(IEnumerable<IMartenEventsConsumer> consumers, IL
         }
         catch (Exception exc)
         {
+#pragma warning disable EPC12
             logger.LogError("Error while processing Marten Subscription: {ExceptionMessage}", exc.Message);
             throw;
+#pragma warning restore EPC12
         }
     }
 }

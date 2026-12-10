@@ -116,6 +116,7 @@ public class EventStoreDbSubscriptionToAll(
         }
         catch (Exception e)
         {
+#pragma warning disable EPC12
             logger.LogError(
                 "Error consuming message: {ExceptionMessage}{ExceptionStackTrace}",
                 e.Message,
@@ -125,6 +126,7 @@ public class EventStoreDbSubscriptionToAll(
             // if you're fine with dropping some events instead of stopping subscription
             // then you can add some logic if error should be ignored
             throw;
+#pragma warning restore EPC12
         }
     }
 
